@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apollo GraphQL Interceptor - Chrome Extension</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #e5e5e5;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 24px;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      color: #888;
+    }
+    
+    .cta {
+      margin-top: 32px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #f97316;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .btn:hover {
+      background: #ea580c;
+    }
+    
+    .features {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    
+    .feature {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    
+    .feature h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #f97316;
+    }
+    
+    .feature p {
+      color: #999;
+      font-size: 0.95rem;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    footer {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid #2a2a2a;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    footer a {
+      color: #f97316;
+      text-decoration: none;
+    }
+    
+    footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .links {
+      margin-top: 16px;
+    }
+    
+    .links a {
+      margin: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg class="logo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="64" cy="64" r="56" fill="none" stroke="#F97316" stroke-width="10"/>
+        <line x1="64" y1="34" x2="64" y2="94" stroke="#F97316" stroke-width="10" stroke-linecap="round"/>
+        <line x1="34" y1="64" x2="94" y2="64" stroke="#F97316" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+      <h1>Apollo GraphQL Interceptor</h1>
+      <p class="tagline">Debug and mock GraphQL operations in real-time</p>
+      <div class="cta">
+        <a href="#" class="btn">Install from Chrome Web Store</a>
+      </div>
+    </header>
+    
+    <section class="features">
+      <h2 class="section-title">Features</h2>
+      
+      <div class="feature">
+        <h3>📡 Monitor Operations</h3>
+        <p>View all GraphQL queries and mutations in real-time. Inspect variables, responses, and query structure.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>⚡ Mock Responses</h3>
+        <p>Intercept any operation and return custom data. Test error states, edge cases, and loading states.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>🔄 Live Updates</h3>
+        <p>Update Apollo Cache instantly without page reload. See changes in your UI immediately.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>🛠️ Developer API</h3>
+        <p>Access via console: <code style="background:#2a2a2a;padding:2px 6px;border-radius:4px;">window.__APOLLO_INTERCEPTOR__</code></p>
+      </div>
+    </section>
+    
+    <footer>
+      <p>Built for developers. 100% local — no data leaves your browser.</p>
+      <div class="links">
+        <a href="terms.html">Privacy Policy</a>
+        <a href="https://github.com">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+

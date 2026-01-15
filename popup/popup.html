@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apollo GraphQL Interceptor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="../icons/icon48.png" width="20" height="20" alt="Logo">
+        <h1>Apollo Interceptor</h1>
+      </div>
+      <div class="header-right">
+        <div class="apollo-status" id="apolloStatus">
+          <span class="status-dot"></span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="filter-group">
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="query">Queries</option>
+          <option value="mutation">Mutations</option>
+        </select>
+        <input type="text" id="searchFilter" placeholder="Search...">
+      </div>
+      <button class="btn btn-icon" id="clearBtn" title="Clear">🗑️</button>
+    </div>
+
+    <!-- Operations List -->
+    <div class="operations-container" id="operationsContainer">
+      <!-- Operations will be rendered here -->
+    </div>
+
+    <!-- Editor Panel (slides up) -->
+    <div class="editor-panel" id="editorPanel">
+      <div class="editor-header">
+        <div class="editor-title">
+          <span class="op-badge" id="editorBadge">Q</span>
+          <span id="editorName">Operation</span>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-small" id="copyDataBtn">📋 Copy</button>
+          <button class="btn btn-small btn-error" id="setErrorBtn" title="Set error and apply">⚠️ Set Error</button>
+          <button class="btn btn-close-editor" id="closeEditorBtn">✕</button>
+        </div>
+      </div>
+      
+      <div class="editor-tabs">
+        <button class="editor-tab active" data-tab="data">Data</button>
+        <button class="editor-tab" data-tab="variables">Variables</button>
+        <button class="editor-tab" data-tab="query">Query</button>
+      </div>
+      
+      <div class="editor-content">
+        <div class="tab-panel active" id="data-panel">
+          <textarea id="dataEditor" spellcheck="false" placeholder="Response data will appear here..."></textarea>
+          <div class="editor-footer">
+            <div class="footer-left">
+              <label class="mock-toggle">
+                <input type="checkbox" id="mockEnabled">
+                <span>Mock next request</span>
+              </label>
+            </div>
+            <div class="footer-right">
+              <button class="btn btn-cache" id="applyLiveBtn" title="Update Apollo cache instantly">📝 Change Cache</button>
+              <button class="btn btn-primary" id="applyMockBtn">Apply Mock</button>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="variables-panel">
+          <textarea id="variablesEditor" spellcheck="false" placeholder="Variables..."></textarea>
+          <div class="editor-footer">
+            <div class="footer-left">
+              <label class="mock-toggle">
+                <input type="checkbox" id="mockVarsEnabled">
+                <span>Mock variables</span>
+              </label>
+            </div>
+            <div class="footer-right">
+              <button class="btn btn-refetch hidden" id="refetchBtn" title="Execute query with these variables">🔄 Refetch</button>
+              <button class="btn btn-refetch-all hidden" id="refetchAllBtn" title="Refetch all queries after mutation">🔄 + Refetch Queries</button>
+              <button class="btn btn-primary" id="applyVarsBtn">Apply Mock</button>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="query-panel">
+          <pre id="queryViewer"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
